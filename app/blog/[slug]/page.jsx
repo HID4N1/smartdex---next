@@ -6,14 +6,14 @@ import { createPageMetadata } from '../../../lib/seo'
 
 const titleOverrides = {
   'combien-coute-un-site-web-maroc-2026': 'Prix d’un site web au Maroc en 2026 | SmartDex',
-  'pourquoi-entreprise-marocaine-application-mobile-2026': 'Application mobile pour entreprise au Maroc | SmartDex',
+  'pourquoi-entreprise-marocaine-application-mobile-2026': 'Application mobile au Maroc : quand investir ? | SmartDex',
   'transformation-digitale-tpe-pme-maroc-vision-2030': 'Transformation digitale des PME au Maroc | SmartDex',
   'saas-vs-logiciel-sur-mesure-maroc': 'SaaS ou logiciel sur mesure au Maroc | SmartDex',
   'systeme-reservation-en-ligne-maroc-2026': 'Système de réservation en ligne au Maroc | SmartDex',
 }
 
 const descriptionOverrides = {
-  'pourquoi-entreprise-marocaine-application-mobile-2026': 'Découvrez pourquoi une application mobile peut améliorer l’expérience client, les opérations et la croissance des entreprises marocaines.',
+  'pourquoi-entreprise-marocaine-application-mobile-2026': 'Site mobile, PWA ou application ? Un guide pour cadrer les fonctions, le budget et le devis de votre projet mobile au Maroc.',
   'transformation-digitale-tpe-pme-maroc-vision-2030': 'Guide de la transformation digitale des TPE et PME marocaines : priorités, technologies, étapes et opportunités à l’horizon 2030.',
   'systeme-reservation-en-ligne-maroc-2026': 'Découvrez comment choisir et mettre en place un système de réservation en ligne adapté aux entreprises marocaines en 2026.',
 }
@@ -66,6 +66,7 @@ export default async function BlogPostPage({ params }) {
     headline: frontmatter.title,
     description: frontmatter.description,
     datePublished: frontmatter.date,
+    ...(frontmatter.updated ? { dateModified: frontmatter.updated } : {}),
     author: {
       '@type': 'Organization',
       name: 'SmartDex',

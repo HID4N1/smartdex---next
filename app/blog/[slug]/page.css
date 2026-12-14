@@ -110,6 +110,38 @@
   margin: 24px 0;
 }
 
+.blog-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 22px 0;
+}
+
+.blog-prose .blog-table-hint {
+  display: none;
+}
+
+.blog-prose table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.blog-prose th,
+.blog-prose td {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-prose th {
+  color: white;
+  background: rgba(42, 166, 255, 0.12);
+}
+
 .blog-cta {
   margin-top: 32px;
 }
@@ -152,6 +184,13 @@
 }
 
 @media (max-width: 720px) {
+  .blog-prose .blog-table-hint {
+    display: block;
+    margin: 16px 0 6px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+  }
+
   .blog-h1 {
     font-size: 30px;
   }

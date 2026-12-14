@@ -10,7 +10,7 @@ No `hreflang` or language-alternative URLs are implemented. The `alternates` obj
 
 ## Sitemap, robots, redirects, and indexing
 
-- `app/sitemap.js` combines the static `indexableRoutes` catalog, every MDX post, and every project record. Static/project `lastModified` values use the fixed date `2026-09-09`; post dates come from frontmatter.
+- `app/sitemap.js` combines the static `indexableRoutes` catalog, every MDX post, and every project record. Static/project `lastModified` values use the fixed date `2026-09-09`; posts use optional `updated` frontmatter when present and otherwise use `date`. Refreshed posts also emit `Article.dateModified`.
 - `app/robots.js` allows `/`, disallows `/api/` and `/admin/`, sets the sitemap, and declares the canonical host.
 - `/business-card` and the custom 404 use `createNoIndexMetadata` with noindex/nofollow. `/business-card` is excluded from the sitemap.
 - `/saas-development` is a permanent application redirect to `/saas-development-morocco` and is excluded from the sitemap.

@@ -68,7 +68,7 @@ All of these calls originate in browser client components, so CORS, TLS, validat
 ## Adding functionality
 
 - New public route: add `app/<route>/page.jsx`, use the SEO helper, then evaluate `indexableRoutes`, sitemap coverage, `scripts/seo-check.mjs`, and `lib/llms.mjs`.
-- New blog article: add an MDX file with `title`, `description`, `date`, and optional `category`; update `data/blogServiceMap.js` only when it needs a primary service association.
+- New blog article: add an MDX file with `title`, `description`, `date`, and optional `category`; use optional `updated` when a post is substantively refreshed. Update `data/blogServiceMap.js` only when it needs a primary service association.
 - New portfolio item: add a complete record to `data/projects.js` and its local image/`IMAGE_MAP` entries where cards and details render it.
 - New shared UI: place it under `components/`, reuse global tokens, and keep browser-only behavior behind a focused client boundary.
 - New backend operation: add a service wrapper rather than fetching inside presentation markup; define safe error behavior and never expose a secret through `NEXT_PUBLIC_*`.

@@ -14,7 +14,7 @@ export default function sitemap() {
 
   const blogRoutes = getAllPosts().map((post) => ({
     url: getAbsoluteUrl(`/blog/${post.slug}`),
-    lastModified: post.date ? new Date(post.date) : lastModified,
+    lastModified: (post.updated || post.date) ? new Date(post.updated || post.date) : lastModified,
     changeFrequency: 'monthly',
     priority: 0.8,
   }))
