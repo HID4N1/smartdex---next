@@ -52,10 +52,10 @@ const faqSchema = {
 
 export const metadata = createPageMetadata({
   path: '/saas-development-morocco',
-  title: 'Développement SaaS au Maroc | SmartDex',
-  description: 'SmartDex conçoit des logiciels SaaS sur mesure pour entreprises marocaines. Architecture cloud, multi-tenant, sécurisé. Devis gratuit à Casablanca.',
+  title: 'Création de plateforme SaaS au Maroc | SmartDex',
+  description: 'Créez une plateforme SaaS sur mesure au Maroc : cadrage du MVP, gestion des accès, abonnements et intégrations. Découvrez les projets SmartDex à Casablanca.',
   keywords: 'développement SaaS Maroc, logiciel SaaS sur mesure Maroc, création SaaS Casablanca, agence web maroc, casablanca',
-  ogTitle: 'Développement SaaS Maroc — Logiciels cloud sur mesure',
+  ogTitle: 'Création de plateforme SaaS au Maroc — SmartDex',
 })
 
 export default function SaasDevelopmentMoroccoPage() {
@@ -74,9 +74,9 @@ export default function SaasDevelopmentMoroccoPage() {
             <div className="section-badge-wrapper">
               <span className="section-badge">SaaS</span>
             </div>
-            <h1 className="seo-main-title">Développement SaaS Maroc</h1>
+            <h1 className="seo-main-title">Création de plateforme SaaS au Maroc</h1>
             <p className="seo-subtitle muted">
-              Des logiciels cloud sur mesure pour startups et entreprises marocaines. Architecture scalable, multi-tenant et sécurisée pour accélérer votre transformation digitale.
+              De l’idée au premier produit utilisable : SmartDex conçoit des plateformes SaaS sur mesure pour les startups et PME marocaines, avec gestion des utilisateurs, abonnements et outils métier.
             </p>
             <div className="seo-hero-ctas">
               <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
@@ -219,7 +219,7 @@ export default function SaasDevelopmentMoroccoPage() {
               </div>
             </div>
             <div>
-              <h2>Solutions SaaS sur mesure au Maroc</h2>
+              <h2>Que comprend le développement d’une plateforme SaaS ?</h2>
               <p>
                 Une solution SaaS efficace doit avant tout répondre à des besoins métier concrets : vendre plus vite,
                 mieux suivre les opérations et donner aux équipes une information fiable au bon moment. SmartDex

@@ -133,10 +133,10 @@ const faqSchema = {
 
 export const metadata = createPageMetadata({
   path: '/ai-chatbot-morocco',
-  title: 'Chatbot IA au Maroc pour entreprises | SmartDex',
-  description: 'AI Chatbot Maroc pour PME, cliniques, e-commerce et services. Automatisez WhatsApp, qualifiez les leads et réduisez le temps de réponse avec SmartDex.',
+  title: 'Chatbot IA et automatisation WhatsApp au Maroc | SmartDex',
+  description: 'Intégrez un chatbot IA à WhatsApp Business au Maroc : réponses aux clients, qualification des demandes et transfert à votre équipe. Solutions SmartDex sur mesure.',
   keywords: 'AI Chatbot Maroc, chatbot entreprise Maroc, chatbot WhatsApp Maroc, automatisation service client Maroc, WhatsApp API Maroc, chatbot IA Casablanca',
-  ogTitle: 'AI Chatbot Maroc — WhatsApp, Leads & Service Client',
+  ogTitle: 'Chatbot IA et automatisation WhatsApp au Maroc',
   ogDescription: 'Automatisez votre service client et vos leads avec un chatbot IA connecté à WhatsApp Business pour les entreprises marocaines.',
 })
 
@@ -158,7 +158,7 @@ export default function AiChatbotMoroccoPage() {
             <div className="section-badge-wrapper">
               <span className="section-badge">IA &amp; WhatsApp Business</span>
             </div>
-            <h1 className="seo-main-title">AI Chatbot Maroc</h1>
+            <h1 className="seo-main-title">Chatbot IA et automatisation WhatsApp au Maroc</h1>
             <p className="seo-subtitle muted">
               Transformez les conversations client en leads qualifiés, rendez-vous et ventes. SmartDex crée des chatbots IA pour entreprises marocaines avec automatisation WhatsApp, réponses 24/7 et suivi des performances.
             </p>

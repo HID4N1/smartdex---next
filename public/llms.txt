@@ -9,11 +9,11 @@ Les liens pointent vers des versions Markdown propres des pages publiques. Les c
 
 ## Services
 - [Services digitaux au Maroc | SmartDex](https://www.smartdex.ma/services.md): Services web, mobile, ERP, SaaS et IA conçus sur mesure pour les entreprises et organisations au Maroc.
-- [Chatbot IA au Maroc | SmartDex](https://www.smartdex.ma/ai-chatbot-morocco.md): Solutions de chatbot et assistant IA pour les entreprises marocaines.
-- [Développement SaaS au Maroc | SmartDex](https://www.smartdex.ma/saas-development-morocco.md): Logiciels SaaS sur mesure avec architecture cloud, multi-tenant et sécurisée.
+- [Chatbot IA et automatisation WhatsApp au Maroc | SmartDex](https://www.smartdex.ma/ai-chatbot-morocco.md): Chatbots IA et automatisation WhatsApp Business pour les entreprises marocaines.
+- [Création de plateforme SaaS au Maroc | SmartDex](https://www.smartdex.ma/saas-development-morocco.md): Plateformes SaaS sur mesure pour startups et PME marocaines.
 - [Agence web à Casablanca | SmartDex](https://www.smartdex.ma/agence-web-casablanca.md): Création de sites web et applications pour les entreprises à Casablanca et au Maroc.
 - [Création d’application mobile au Maroc | SmartDex](https://www.smartdex.ma/creation-application-mobile-maroc.md): Développement d’applications mobiles sur mesure pour iOS et Android.
-- [Développement ERP et CRM au Maroc | SmartDex](https://www.smartdex.ma/developpement-erp-crm-maroc.md): Logiciels ERP et CRM sur mesure pour structurer les opérations et les données métier.
+- [Logiciel CRM et ERP sur mesure au Maroc | SmartDex](https://www.smartdex.ma/developpement-erp-crm-maroc.md): Logiciels CRM et ERP sur mesure pour structurer les opérations et les données métier.
 
 ## Entreprise
 - [À propos de SmartDex](https://www.smartdex.ma/about.md): Présentation de l’agence digitale SmartDex, de sa mission et de ses expertises.

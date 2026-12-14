@@ -52,10 +52,10 @@ const faqSchema = {
 
 export const metadata = createPageMetadata({
   path: '/developpement-erp-crm-maroc',
-  title: 'Développement ERP et CRM au Maroc | SmartDex',
-  description: 'SmartDex développe des ERP et CRM sur mesure pour entreprises marocaines. Gestion commerciale, RH, stocks. Basé à Casablanca.',
+  title: 'Logiciel CRM et ERP sur mesure au Maroc | SmartDex',
+  description: 'Développez un CRM ou ERP sur mesure au Maroc pour centraliser prospects, ventes, stocks et opérations. Découvrez l’approche SmartDex et le projet GenSales.',
   keywords: 'développement ERP CRM Maroc, logiciel gestion entreprise Maroc, CRM sur mesure Casablanca, agence web maroc, casablanca',
-  ogTitle: 'Développement ERP & CRM Maroc — Gestion sur mesure',
+  ogTitle: 'Logiciel CRM et ERP sur mesure au Maroc',
 })
 
 export default function DeveloppementErpCrmMarocPage() {
@@ -73,7 +73,7 @@ export default function DeveloppementErpCrmMarocPage() {
           <div className="section-badge-wrapper">
             <span className="section-badge">ERP &amp; CRM</span>
           </div>
-          <h1 className="seo-main-title">Développement ERP &amp; CRM Maroc</h1>
+          <h1 className="seo-main-title">Logiciel CRM et ERP sur mesure au Maroc</h1>
           <p className="seo-subtitle muted">
             Logiciels de gestion sur mesure pour PME marocaines. Automatisation commerciale, stocks, RH et reporting. Conçus à Casablanca pour les entreprises du Maroc.
           </p>

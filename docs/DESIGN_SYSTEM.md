@@ -74,6 +74,10 @@ Reveal-on-scroll is driven by `data-reveal` and `IntersectionObserver`. CSS incl
 
 There is no checked-in design file, Storybook, or screenshot baseline. The closest references are the running routes and assets in `public/images/`, including the 1200×630 `public/og-image.png`. Project screenshots are 1536×1024 images except for the logo/SVG assets and `RATPDev.jpg`, whose file contents are WebP despite the extension.
 
+## Homepage layout
+
+The homepage uses a page-scoped layout: a project screenshot in the hero, open rows for problems, services, and industries, and project cards for case studies. Its text enters once on load; homepage sections do not use the shared scroll-reveal behavior. Other routes still use the global dark/glass styles and reveal utility.
+
 ## Known inconsistencies
 
 - Light and dark token sets are duplicates, so the visible theme toggle does not currently switch color schemes.

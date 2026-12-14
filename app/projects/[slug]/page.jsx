@@ -51,7 +51,7 @@ export async function generateMetadata({ params }) {
 
   return createPageMetadata({
     path: `/projects/${slug}`,
-    title: `${p.name} | SmartDex`,
+    title: slug === 'lmatch-pro' ? 'Lmatch Pro — étude de cas SmartDex' : `${p.name} | SmartDex`,
     description: p.description || `Projet ${p.name} - ${p.client}`,
     ogTitle: `${p.name} — SmartDex`,
     ogDescription: p.description || `Projet ${p.name}`,

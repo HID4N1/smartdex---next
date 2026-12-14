@@ -22,25 +22,25 @@ Source: https://www.smartdex.ma/services
 
 ---
 
-# Chatbot IA au Maroc | SmartDex
+# Chatbot IA et automatisation WhatsApp au Maroc | SmartDex
 
 Source: https://www.smartdex.ma/ai-chatbot-morocco
 
-# Chatbot IA au Maroc | SmartDex
+# Chatbot IA et automatisation WhatsApp au Maroc | SmartDex
 
-Solutions de chatbot et assistant IA pour les entreprises marocaines.
+Chatbots IA et automatisation WhatsApp Business pour les entreprises marocaines.
 
 Source: https://www.smartdex.ma/ai-chatbot-morocco
 
 ---
 
-# Développement SaaS au Maroc | SmartDex
+# Création de plateforme SaaS au Maroc | SmartDex
 
 Source: https://www.smartdex.ma/saas-development-morocco
 
-# Développement SaaS au Maroc | SmartDex
+# Création de plateforme SaaS au Maroc | SmartDex
 
-Logiciels SaaS sur mesure avec architecture cloud, multi-tenant et sécurisée.
+Plateformes SaaS sur mesure pour startups et PME marocaines.
 
 Source: https://www.smartdex.ma/saas-development-morocco
 
@@ -70,13 +70,13 @@ Source: https://www.smartdex.ma/creation-application-mobile-maroc
 
 ---
 
-# Développement ERP et CRM au Maroc | SmartDex
+# Logiciel CRM et ERP sur mesure au Maroc | SmartDex
 
 Source: https://www.smartdex.ma/developpement-erp-crm-maroc
 
-# Développement ERP et CRM au Maroc | SmartDex
+# Logiciel CRM et ERP sur mesure au Maroc | SmartDex
 
-Logiciels ERP et CRM sur mesure pour structurer les opérations et les données métier.
+Logiciels CRM et ERP sur mesure pour structurer les opérations et les données métier.
 
 Source: https://www.smartdex.ma/developpement-erp-crm-maroc
 

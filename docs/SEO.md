@@ -10,7 +10,7 @@ No `hreflang` or language-alternative URLs are implemented. The `alternates` obj
 
 ## Sitemap, robots, redirects, and indexing
 
-- `app/sitemap.js` combines the static `indexableRoutes` catalog, every MDX post, and every project record. Static/project `lastModified` values use the fixed date `2026-09-09`; posts use optional `updated` frontmatter when present and otherwise use `date`. Refreshed posts also emit `Article.dateModified`.
+- `app/sitemap.js` combines the static `indexableRoutes` catalog, every MDX post, and every project record. Posts use optional `updated` frontmatter when present and otherwise use `date` for `lastModified`. Static and project routes omit `lastModified` until a reliable per-page edit date is available. Refreshed posts also emit `Article.dateModified`.
 - `app/robots.js` allows `/`, disallows `/api/` and `/admin/`, sets the sitemap, and declares the canonical host.
 - `/business-card` and the custom 404 use `createNoIndexMetadata` with noindex/nofollow. `/business-card` is excluded from the sitemap.
 - `/saas-development` is a permanent application redirect to `/saas-development-morocco` and is excluded from the sitemap.
@@ -61,4 +61,4 @@ When adding or changing an indexable route:
 7. Add curated marketing pages to `lib/llms.mjs`; blog posts are discovered automatically. Run `npm run test:llms` and review generated changes.
 8. Run `npm run build` followed by `npm run test:seo`. Inspect the rendered page and social image manually.
 
-Current gaps include no hreflang/localization, no automated duplicate-title/description analysis across all routes, no broken-external-link check, no comprehensive alt-text audit, no rich-results validation, and fixed sitemap modification dates for non-blog content.
+Current gaps include no hreflang/localization, no automated duplicate-title/description analysis across all routes, no broken-external-link check, no comprehensive alt-text audit, no rich-results validation, and no reliable sitemap modification dates for non-blog content.

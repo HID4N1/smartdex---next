@@ -1,5 +1,5 @@
-# Chatbot IA au Maroc | SmartDex
+# Chatbot IA et automatisation WhatsApp au Maroc | SmartDex
 
-Solutions de chatbot et assistant IA pour les entreprises marocaines.
+Chatbots IA et automatisation WhatsApp Business pour les entreprises marocaines.
 
 Source: https://www.smartdex.ma/ai-chatbot-morocco
