@@ -30,7 +30,7 @@ The code supports a public, anonymous visitor experience. There are no customer 
 | `/business-card` | Standalone digital contact card and vCard download. It omits the main site chrome and is marked `noindex`. |
 | `/saas-development` | Permanent redirect to `/saas-development-morocco`. |
 
-The shared shell adds desktop/mobile navigation, a footer, scroll progress, a back-to-top action, cookie preferences, and the AI chat widget to every route except `/business-card`.
+The shared shell adds desktop/mobile navigation, a footer, a back-to-top action, cookie preferences, and the AI chat widget to every route except `/business-card`.
 
 ## User journeys and conversion actions
 

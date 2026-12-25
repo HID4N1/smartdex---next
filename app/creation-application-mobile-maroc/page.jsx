@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import ClosingCta from '../../components/ui/ClosingCta'
+import PageHero from '../../components/ui/PageHero'
 import { createPageMetadata } from '../../lib/seo'
 import '../seo-pages.css'
-import './CreationApplicationMobileMaroc.css'
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -67,27 +68,19 @@ export default function CreationApplicationMobileMarocPage() {
           __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
         }}
       />
-      <header className="seo-hero" data-reveal>
-        <div className="seo-hero-bg" />
-        <div className="container seo-hero-content">
-          <div className="section-badge-wrapper">
-            <span className="section-badge">Mobile</span>
-          </div>
-          <h1 className="seo-main-title">Création Application Mobile Maroc</h1>
-          <p className="seo-subtitle muted">
-            Applications iOS et Android sur mesure pour les PME marocaines. React Native, design soigné et performances natives. De Casablanca à tout le Maroc.
-          </p>
-          <div className="seo-hero-ctas">
-            <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
-            <Link href="/projects" className="btn">Voir nos réalisations</Link>
-          </div>
-          <Link href="/contact" className="seo-secondary-cta">
-            Ou contactez-nous pour discuter de votre projet →
-          </Link>
+      <PageHero
+        title="Création Application Mobile Maroc"
+        lead="Applications iOS et Android sur mesure pour les PME marocaines. React Native, design soigné et performances natives. De Casablanca à tout le Maroc."
+        image={{ src: '/images/lmatch.png', alt: 'Application Lmatch Pro et son tableau de bord superviseur', href: '/projects/lmatch-pro' }}
+      >
+        <div className="actions">
+          <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
+          <Link href="/projects" className="btn">Voir nos réalisations</Link>
         </div>
-      </header>
+        <Link href="/contact" className="text-link seo-secondary-cta">Contactez-nous pour discuter de votre projet</Link>
+      </PageHero>
 
-      <div className="seo-content" data-reveal>
+      <div className="seo-content">
         <div className="container">
           <section className="seo-intro">
             <p>
@@ -98,7 +91,7 @@ export default function CreationApplicationMobileMarocPage() {
             </p>
           </section>
 
-          <section className="seo-features">
+          <section className="seo-features seo-band section--light">
             <h2>Ce que nous proposons</h2>
             <ul className="seo-list muted">
               <li>Applications cross-platform iOS et Android avec React Native (une codebase)</li>
@@ -112,34 +105,31 @@ export default function CreationApplicationMobileMarocPage() {
 
           <section className="seo-process">
             <h2>Notre processus</h2>
-            <div className="seo-process-steps">
-              <div className="seo-process-step">
-                <div className="seo-process-num">Étape 01</div>
+            <ol className="seo-process-steps">
+              <li className="seo-process-step">
                 <h3 className="seo-process-title">Découverte &amp; cahier des charges</h3>
                 <p className="seo-process-desc">Analyse des fonctionnalités, parcours utilisateur et objectifs. Livrable : cahier des charges validé. Durée : environ 1 semaine.</p>
-              </div>
-              <div className="seo-process-step">
-                <div className="seo-process-num">Étape 02</div>
+              </li>
+              <li className="seo-process-step">
                 <h3 className="seo-process-title">Développement &amp; itérations</h3>
                 <p className="seo-process-desc">Maquettes, développement React Native et tests sur simulateurs et appareils réels. Durée variable selon le projet.</p>
-              </div>
-              <div className="seo-process-step">
-                <div className="seo-process-num">Étape 03</div>
+              </li>
+              <li className="seo-process-step">
                 <h3 className="seo-process-title">Livraison, tests &amp; support</h3>
                 <p className="seo-process-desc">Publication sur App Store et Google Play, formation et support continu pour les mises à jour.</p>
-              </div>
-            </div>
+              </li>
+            </ol>
           </section>
 
-          <section className="seo-why">
+          <section className="seo-why seo-band section--cyan">
             <h2>Pourquoi choisir SmartDex</h2>
             <div className="seo-why-grid">
               <div className="seo-why-card">
-                <strong>7+ projets livrés au Maroc</strong>
+                <strong>Des projets menés au Maroc</strong>
                 <p>Applications mobiles pour entreprises marocaines : commerce, services, réservation.</p>
               </div>
               <div className="seo-why-card">
-                <strong>Délais respectés à 100%</strong>
+                <strong>Des jalons clairs</strong>
                 <p>Jalons définis ensemble et suivi transparent tout au long du développement.</p>
               </div>
               <div className="seo-why-card">
@@ -153,51 +143,43 @@ export default function CreationApplicationMobileMarocPage() {
             </div>
           </section>
 
-          <section className="seo-faq">
+          <section className="seo-faq seo-band section--light">
             <h2>Questions fréquentes</h2>
-            <details>
-              <summary>Combien coûte une application mobile au Maroc ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Combien coûte une application mobile au Maroc ?</summary>
+              <div className="faq-item-answer">
                 <p>Une app simple démarre autour de 50 000 à 80 000 MAD. Une application avancée peut aller de 100 000 à 250 000 MAD. <Link href="/devis">Obtenir une estimation instantanée</Link>.</p>
               </div>
             </details>
-            <details>
-              <summary>Vaut-il mieux développer pour iOS, Android ou les deux ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Vaut-il mieux développer pour iOS, Android ou les deux ?</summary>
+              <div className="faq-item-answer">
                 <p>Avec React Native, une seule codebase génère iOS et Android. Vous touchez les deux plateformes sans doubler le budget. Recommandé pour la plupart des projets.</p>
               </div>
             </details>
-            <details>
-              <summary>Qu&apos;est-ce que React Native et pourquoi l&apos;utiliser ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Qu&apos;est-ce que React Native et pourquoi l&apos;utiliser ?</summary>
+              <div className="faq-item-answer">
                 <p>React Native permet de développer une app pour iOS et Android avec un seul code. Performances natives, réutilisation du code et mises à jour plus rapides qu&apos;en natif pur.</p>
               </div>
             </details>
-            <details>
-              <summary>Mon application sera-t-elle disponible sur l&apos;App Store et Google Play ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Mon application sera-t-elle disponible sur l&apos;App Store et Google Play ?</summary>
+              <div className="faq-item-answer">
                 <p>Oui. Nous assurons la soumission sur les deux stores. Comptez un délai de validation de quelques jours à 2 semaines selon les plateformes.</p>
               </div>
             </details>
-            <details>
-              <summary>Pouvez-vous mettre à jour mon application après le lancement ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Pouvez-vous mettre à jour mon application après le lancement ?</summary>
+              <div className="faq-item-answer">
                 <p>Oui. Forfaits maintenance : corrections, nouvelles fonctionnalités, mises à jour pour iOS et Android. Découvrez aussi nos services <Link href="/agence-web-casablanca">web</Link> et <Link href="/developpement-erp-crm-maroc">ERP/CRM</Link>.</p>
               </div>
             </details>
           </section>
-
-          <section className="seo-cta-banner">
-            <h3>Prêt à lancer votre projet ?</h3>
-            <p>Décrivez votre projet et recevez une estimation détaillée immédiatement.</p>
-            <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
-            <br />
-            <Link href="/contact" className="seo-secondary-cta">
-              Ou contactez-nous pour discuter de votre projet →
-            </Link>
-          </section>
         </div>
       </div>
+
+      <ClosingCta />
     </article>
   )
 }

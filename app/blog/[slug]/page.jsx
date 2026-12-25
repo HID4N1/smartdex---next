@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import './page.css'
+import ClosingCta from '../../../components/ui/ClosingCta'
 import { getAllPosts, getPostBySlug } from '../../../lib/posts'
+import { frenchSpacing } from '../../../lib/typography'
 import { createPageMetadata } from '../../../lib/seo'
 
 const titleOverrides = {
@@ -18,9 +21,36 @@ const descriptionOverrides = {
   'systeme-reservation-en-ligne-maroc-2026': 'Découvrez comment choisir et mettre en place un système de réservation en ligne adapté aux entreprises marocaines en 2026.',
 }
 
-const mdxComponents = {
-  h1: (props) => <h2 {...props} />,
+const slugify = (text) => text
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '')
+
+const getText = (node) => {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(getText).join('')
+  return node?.props ? getText(node.props.children) : ''
 }
+
+const getSections = (content) => [...content.matchAll(/^## (.+)$/gm)].map(([, heading]) => {
+  const label = heading.replace(/[*_`]/g, '').trim()
+  return { id: slugify(label), label }
+})
+
+const mdxComponents = {
+  // The page header already renders the article title.
+  h1: () => null,
+  h2: ({ children }) => <h2 id={slugify(getText(children))}>{frenchSpacing(children)}</h2>,
+  table: ({ children }) => (
+    <div className="blog-table-scroll" tabIndex={0} role="region" aria-label="Tableau">
+      <table>{children}</table>
+    </div>
+  ),
+}
+
+const mdxOptions = { mdxOptions: { remarkPlugins: [remarkGfm] } }
 
 export async function generateStaticParams() {
   const posts = getAllPosts()
@@ -49,7 +79,7 @@ function formatDate(dateStr) {
     return new Date(dateStr).toLocaleDateString('fr-FR', {
       year: 'numeric',
       month: 'long',
-      day: '2-digit',
+      day: 'numeric',
     })
   } catch {
     return dateStr
@@ -58,7 +88,8 @@ function formatDate(dateStr) {
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await Promise.resolve(params)
-  const { frontmatter, content } = getPostBySlug(slug)
+  const { frontmatter, content, primaryService } = getPostBySlug(slug)
+  const sections = getSections(content)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -80,43 +111,54 @@ export default async function BlogPostPage({ params }) {
   }
 
   return (
-    <main className="blog-article-page">
-      <div className="container blog-article">
-        <Link className="blog-back" href="/blog">
-          ← Blog
-        </Link>
-
-        <div className="blog-badge">{frontmatter.category || 'Général'}</div>
-        <h1 className="blog-h1">{frontmatter.title}</h1>
-        <div className="blog-meta">
+    <div className="article-page">
+      <header className="container article-header">
+        <Link className="text-link" href="/blog">Tous les articles</Link>
+        <h1>{frenchSpacing(frontmatter.title)}</h1>
+        <div className="article-meta">
+          <span>{frontmatter.category || 'Général'}</span>
           <span>{formatDate(frontmatter.date)}</span>
-          <span className="blog-dot">•</span>
           <span>{frontmatter.readingTime}</span>
         </div>
+      </header>
 
-        <div className="blog-divider" />
 
-        <article className="blog-prose">
-          <MDXRemote source={content} components={mdxComponents} />
-        </article>
+      <div className="section--light">
+      <div className="container article-layout">
+        {sections.length > 1 && (
+          <aside className="article-aside">
+            <nav aria-labelledby="article-toc">
+              <h2 id="article-toc">Dans cet article</h2>
+              <ul>
+                {sections.map(({ id, label }) => (
+                  <li key={id}><a href={`#${id}`}>{frenchSpacing(label)}</a></li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        )}
 
-        <section className="blog-cta">
-          <div className="blog-cta-inner">
-            <div>
-              <div className="blog-cta-title">Vous avez un projet ?</div>
-              <div className="blog-cta-sub">Décrivez votre projet et recevez une estimation détaillée immédiatement.</div>
-            </div>
-            <Link className="blog-cta-link" href="/devis">
-              Obtenir une estimation instantanée
-            </Link>
-          </div>
-        </section>
+        <div className="article-body">
+          <article className="blog-prose">
+            <MDXRemote source={content} components={mdxComponents} options={mdxOptions} />
+          </article>
+
+          {primaryService && (
+            <aside className="article-service" aria-label="Service associé">
+              <p>Le service SmartDex lié à cet article</p>
+              <Link className="text-link" href={primaryService.serviceUrl}>{primaryService.service}</Link>
+            </aside>
+          )}
+        </div>
       </div>
+
+      <ClosingCta title="Vous avez un projet ?" />
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-    </main>
+      </div>
+    </div>
   )
 }

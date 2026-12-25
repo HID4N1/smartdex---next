@@ -3,8 +3,8 @@
  */
 export const partners = 
 [
-    'GensSales Morocco',
-    'RATP Dev casablanca',
+    'Gen-Sales Morocco',
+    'RATP Dev Casablanca',
     'E‑Programmes',
     'Master Blow',
 

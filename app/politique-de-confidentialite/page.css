@@ -3,27 +3,14 @@
 }
 
 .privacy-hero {
-  padding: 112px 0 56px;
-  border-bottom: 1px solid var(--sd-border);
-  background: rgba(8, 17, 31, 0.48);
-}
-
-.privacy-hero-inner {
-  max-width: 940px;
-}
-
-.privacy-eyebrow {
-  margin: 0 0 14px;
-  color: var(--sd-accent);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  padding: clamp(48px, 6.5vw, 92px) 0 56px;
 }
 
 .privacy-hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(34px, 6vw, 58px);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
 }
 
 .privacy-hero p {
@@ -42,15 +29,8 @@
 }
 
 .privacy-version span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 6px 12px;
-  border: 1px solid var(--sd-border);
-  border-radius: var(--radius-btn);
-  color: var(--sd-text-muted);
-  background: rgba(255, 255, 255, 0.045);
-  font-size: 14px;
+  color: var(--sd-text-light);
+  font-size: 0.9375rem;
 }
 
 .privacy-content {
@@ -60,17 +40,13 @@
 .privacy-layout {
   display: grid;
   grid-template-columns: minmax(220px, 300px) minmax(0, 820px);
-  gap: 48px;
+  gap: clamp(40px, 6vw, 88px);
   align-items: start;
 }
 
 .privacy-summary {
   position: sticky;
   top: 96px;
-  padding: 22px;
-  border: 1px solid var(--sd-border);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.045);
 }
 
 .privacy-summary h2 {
@@ -125,7 +101,7 @@
 .privacy-article address {
   color: var(--sd-text-muted);
   font-size: 16px;
-  line-height: 1.82;
+  line-height: 1.7;
 }
 
 .privacy-article p {
@@ -192,7 +168,7 @@
 .privacy-table-wrap th {
   color: var(--sd-text);
   font-size: 14px;
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--sd-bg-secondary);
 }
 
 .privacy-table-wrap td {
@@ -207,7 +183,7 @@
 
 @media (max-width: 900px) {
   .privacy-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
@@ -218,7 +194,7 @@
 
 @media (max-width: 640px) {
   .privacy-hero {
-    padding: 92px 0 42px;
+    padding: 48px 0 42px;
   }
 
   .privacy-content {

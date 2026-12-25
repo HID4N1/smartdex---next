@@ -60,8 +60,8 @@ export default function DevisResult({ result, onReset }) {
       max: item?.price_max,
     })),
     ...recurringItems.map((item) => ({
-      section: item?.category || "Recurring",
-      item: item?.label || item?.key || "Recurring item",
+      section: item?.category || "Récurrent",
+      item: item?.label || item?.key || "Élément récurrent",
       description: item?.description || "—",
       type: "Récurrent",
       min: item?.price_min,
@@ -107,14 +107,13 @@ export default function DevisResult({ result, onReset }) {
     <div className={styles.wrapper}>
       <div className={styles.headerCard}>
         <div>
-          <span className={styles.badge}>Devis SmartDex</span>
           <h2 className={styles.title}>Détail estimatif du projet</h2>
           <p className={styles.subtitle}>
             Tableau récapitulatif des éléments inclus, options et estimations de prix.
           </p>
         </div>
 
-        <button onClick={onReset} className={styles.secondaryButton}>
+        <button type="button" onClick={onReset} className="btn">
           Nouveau devis
         </button>
       </div>
@@ -183,13 +182,13 @@ export default function DevisResult({ result, onReset }) {
                   {row.type}
                 </span>
               </span>
-              <span className={styles.priceCell}>{formatMoney(row.min)}</span>
-              <span className={styles.priceCell}>{formatMoney(row.max)}</span>
+              <span className={styles.priceCell} data-label="Min">{formatMoney(row.min)}</span>
+              <span className={styles.priceCell} data-label="Max">{formatMoney(row.max)}</span>
             </div>
           ))
         ) : (
           <div className={styles.emptyState}>
-            Aucun élément n’a été renvoyé par le backend.
+            Le détail par poste n’est pas disponible pour cette estimation. Précisez votre besoin dans un nouveau devis ou contactez-nous.
           </div>
         )}
       </div>
@@ -251,10 +250,10 @@ export default function DevisResult({ result, onReset }) {
       )}
 
       <div className={styles.actionsCard}>
-        {downloadError && <p className={styles.errorText}>{downloadError}</p>}
+        {downloadError && <p className={styles.errorText} role="alert">{downloadError}</p>}
         <button
           type="button"
-          className={styles.primaryButton}
+          className="btn btn-primary"
           onClick={handleDownloadPdf}
           disabled={isDownloadingPdf || !devisId || !accessToken}
         >

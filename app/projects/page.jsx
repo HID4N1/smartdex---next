@@ -10,5 +10,5 @@ export const metadata = createPageMetadata({
 })
 
 export default function ProjectsPage() {
-  return <Projects teaser={false} />
+  return <Projects />
 }

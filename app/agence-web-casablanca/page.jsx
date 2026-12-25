@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import ClosingCta from '../../components/ui/ClosingCta'
+import PageHero from '../../components/ui/PageHero'
 import { createPageMetadata } from '../../lib/seo'
 import '../seo-pages.css'
-import './AgenceWebCasablanca.css'
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -67,27 +68,19 @@ export default function AgenceWebCasablancaPage() {
           __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
         }}
       />
-      <header className="seo-hero" data-reveal>
-        <div className="seo-hero-bg" />
-        <div className="container seo-hero-content">
-          <div className="section-badge-wrapper">
-            <span className="section-badge">Web</span>
-          </div>
-          <h1 className="seo-main-title">Agence Web Casablanca</h1>
-          <p className="seo-subtitle muted">
-            Sites web professionnels et applications sur mesure pour les PME marocaines. React, Next.js et performance au service de votre présence en ligne.
-          </p>
-          <div className="seo-hero-ctas">
-            <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
-            <Link href="/projects" className="btn">Voir nos réalisations</Link>
-          </div>
-          <Link href="/contact" className="seo-secondary-cta">
-            Ou contactez-nous pour discuter de votre projet →
-          </Link>
+      <PageHero
+        title="Agence Web Casablanca"
+        lead="Sites web professionnels et applications sur mesure pour les PME marocaines. React, Next.js et performance au service de votre présence en ligne."
+        image={{ src: '/images/sareinecraft.png', alt: 'Site web Sareine Craft conçu et développé par SmartDex', href: '/projects/sareine-craft' }}
+      >
+        <div className="actions">
+          <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
+          <Link href="/projects" className="btn">Voir nos réalisations</Link>
         </div>
-      </header>
+        <Link href="/contact" className="text-link seo-secondary-cta">Contactez-nous pour discuter de votre projet</Link>
+      </PageHero>
 
-      <div className="seo-content" data-reveal>
+      <div className="seo-content">
         <div className="container">
           <section className="seo-intro">
             <p>
@@ -98,7 +91,7 @@ export default function AgenceWebCasablancaPage() {
             </p>
           </section>
 
-          <section className="seo-features">
+          <section className="seo-features seo-band section--light">
             <h2>Ce que nous proposons</h2>
             <ul className="seo-list muted">
               <li>Sites vitrine optimisés SEO avec Next.js pour un référencement naturel efficace</li>
@@ -112,34 +105,31 @@ export default function AgenceWebCasablancaPage() {
 
           <section className="seo-process">
             <h2>Notre processus</h2>
-            <div className="seo-process-steps">
-              <div className="seo-process-step">
-                <div className="seo-process-num">Étape 01</div>
+            <ol className="seo-process-steps">
+              <li className="seo-process-step">
                 <h3 className="seo-process-title">Découverte &amp; cahier des charges</h3>
                 <p className="seo-process-desc">Analyse de vos besoins, objectifs et publics. Livrable : cahier des charges validé. Durée : environ 1 semaine.</p>
-              </div>
-              <div className="seo-process-step">
-                <div className="seo-process-num">Étape 02</div>
+              </li>
+              <li className="seo-process-step">
                 <h3 className="seo-process-title">Développement &amp; itérations</h3>
                 <p className="seo-process-desc">Maquettes, développement et validations régulières. Durée variable selon le projet.</p>
-              </div>
-              <div className="seo-process-step">
-                <div className="seo-process-num">Étape 03</div>
+              </li>
+              <li className="seo-process-step">
                 <h3 className="seo-process-title">Livraison, tests &amp; support</h3>
                 <p className="seo-process-desc">Mise en ligne, tests et formation. Support technique inclus après la livraison.</p>
-              </div>
-            </div>
+              </li>
+            </ol>
           </section>
 
-          <section className="seo-why">
+          <section className="seo-why seo-band section--cyan">
             <h2>Pourquoi choisir SmartDex</h2>
             <div className="seo-why-grid">
               <div className="seo-why-card">
-                <strong>7+ projets livrés au Maroc</strong>
+                <strong>Des projets menés au Maroc</strong>
                 <p>Des sites et applications pour startups et PME marocaines, de Casablanca à Tanger.</p>
               </div>
               <div className="seo-why-card">
-                <strong>Délais respectés à 100%</strong>
+                <strong>Des jalons clairs</strong>
                 <p>Engagement sur des jalons clairs et suivi transparent tout au long du projet.</p>
               </div>
               <div className="seo-why-card">
@@ -153,51 +143,43 @@ export default function AgenceWebCasablancaPage() {
             </div>
           </section>
 
-          <section className="seo-faq">
+          <section className="seo-faq seo-band section--light">
             <h2>Questions fréquentes</h2>
-            <details>
-              <summary>Combien coûte un site web professionnel à Casablanca ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Combien coûte un site web professionnel à Casablanca ?</summary>
+              <div className="faq-item-answer">
                 <p>Un site vitrine professionnel démarre autour de 15 000 à 35 000 MAD. Une application web sur mesure peut aller de 50 000 à 200 000 MAD. Consultez notre <Link href="/blog/combien-coute-un-site-web-maroc-2026">guide détaillé des prix d’un site web au Maroc en 2026</Link> ou <Link href="/devis">obtenez une estimation instantanée</Link>.</p>
               </div>
             </details>
-            <details>
-              <summary>Quelle est la différence entre un site vitrine et une application web ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Quelle est la différence entre un site vitrine et une application web ?</summary>
+              <div className="faq-item-answer">
                 <p>Un site vitrine présente votre entreprise. Une application web offre des fonctionnalités (réservations, panier, espace client). Nous concevons les deux avec React et Next.js.</p>
               </div>
             </details>
-            <details>
-              <summary>Combien de temps faut-il pour créer un site web ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Combien de temps faut-il pour créer un site web ?</summary>
+              <div className="faq-item-answer">
                 <p>Un site vitrine : 2 à 4 semaines. Une application web avancée : 2 à 4 mois. Nous livrons par phases pour valider chaque étape.</p>
               </div>
             </details>
-            <details>
-              <summary>Proposez-vous la maintenance après la livraison ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Proposez-vous la maintenance après la livraison ?</summary>
+              <div className="faq-item-answer">
                 <p>Oui. Nous proposons des forfaits maintenance : mises à jour, corrections, hébergement, sauvegardes et support. Tarifs adaptés à vos besoins.</p>
               </div>
             </details>
-            <details>
-              <summary>Travaillez-vous avec des entreprises hors de Casablanca ?</summary>
-              <div className="faq-answer">
+            <details className="faq-item">
+              <summary>Travaillez-vous avec des entreprises hors de Casablanca ?</summary>
+              <div className="faq-item-answer">
                 <p>Oui. Nous travaillons avec des clients partout au Maroc et à l&apos;international. Échanges par visio et outils collaboratifs. Rencontre possible à Casablanca si vous êtes de passage.</p>
               </div>
             </details>
           </section>
-
-          <section className="seo-cta-banner">
-            <h3>Prêt à lancer votre projet ?</h3>
-            <p>Décrivez votre projet et recevez une estimation détaillée immédiatement.</p>
-            <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
-            <br />
-            <Link href="/contact" className="seo-secondary-cta">
-              Ou contactez-nous pour discuter de votre projet →
-            </Link>
-          </section>
         </div>
       </div>
+
+      <ClosingCta />
     </article>
   )
 }

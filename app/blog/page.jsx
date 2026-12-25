@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import './page.css'
+import PageHero from '../../components/ui/PageHero'
 import { getAllPosts } from '../../lib/posts'
+import { frenchSpacing } from '../../lib/typography'
 import { createPageMetadata } from '../../lib/seo'
 
 export const metadata = createPageMetadata({
@@ -17,7 +19,7 @@ function formatDate(dateStr) {
     return new Date(dateStr).toLocaleDateString('fr-FR', {
       year: 'numeric',
       month: 'long',
-      day: '2-digit',
+      day: 'numeric',
     })
   } catch {
     return dateStr
@@ -28,33 +30,31 @@ export default function BlogIndexPage() {
   const posts = getAllPosts()
 
   return (
-    <main className="blog-page">
-      <section className="container blog-hero">
-        <h1>Blog &amp; Ressources</h1>
-        <p className="blog-subtitle">
-          Conseils pratiques sur le web, mobile, SaaS et IA pour les entreprises marocaines.
-        </p>
-      </section>
+    <div className="blog-page">
+      <PageHero
+        title="Blog & Ressources"
+        lead="Conseils pratiques sur le web, mobile, SaaS et IA pour les entreprises marocaines."
+      />
 
-      <section className="container blog-grid">
-        {posts.map(post => (
-          <article key={post.slug} className="blog-card">
-            <div className="blog-badge">{post.category}</div>
-            <h2 className="blog-title">
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-            </h2>
-            <p className="blog-desc">{post.description}</p>
-            <div className="blog-meta">
-              <span>{formatDate(post.date)}</span>
-              <span className="blog-dot">•</span>
-              <span>{post.readingTime}</span>
-            </div>
-            <Link className="blog-read" href={`/blog/${post.slug}`}>
-              Lire l&apos;article →
-            </Link>
-          </article>
-        ))}
-      </section>
-    </main>
+      <div className="section section--light">
+        <div className="container">
+          {posts.map((post) => (
+            <article key={post.slug} className="blog-entry">
+              <div className="blog-entry-meta">
+                <span>{post.category}</span>
+                <time dateTime={new Date(post.date).toISOString().slice(0, 10)}>{formatDate(post.date)}</time>
+                <span>{post.readingTime}</span>
+              </div>
+              <div>
+                <h2>
+                  <Link href={`/blog/${post.slug}`}>{frenchSpacing(post.title)}</Link>
+                </h2>
+                <p>{frenchSpacing(post.description)}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }

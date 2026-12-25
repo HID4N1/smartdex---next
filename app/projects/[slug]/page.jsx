@@ -1,39 +1,12 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { getProjectById } from '../../../services'
+import ProjectCard from '../../../components/ProjectCard'
+import ClosingCta from '../../../components/ui/ClosingCta'
+import { getProjectImage, getStatusLabel, getTypeLabel } from '../../../data/projectMedia'
+import { getProjectById, getProjects } from '../../../services'
 import { createPageMetadata } from '../../../lib/seo'
 import './ProjectDetail.css'
-
-const IMAGE_MAP = {
-  'gensales-erp': '/images/ERP-gensales.png',
-  sareinecraft: '/images/sareinecraft.png',
-  pilote: '/images/pilote.png',
-  lmatch: '/images/lmatch.png',
-  quattro: '/images/quattro.png',
-  casamyway: '/images/casamyway.png',
-  ratp: '/images/RATPDev.jpg',
-  gen: '/images/gen.png',
-  loto: '/images/loto.svg',
-}
-
-const getProjectBanner = (type) =>
-  ({
-    web: 'linear-gradient(135deg, rgba(42,166,255,.35), rgba(255,255,255,.06))',
-    website: 'linear-gradient(135deg, rgba(42,166,255,.35), rgba(255,255,255,.06))',
-    mobile: 'linear-gradient(135deg, rgba(156,39,176,.3), rgba(255,255,255,.06))',
-    webapp: 'linear-gradient(135deg, rgba(0,184,212,.32), rgba(255,255,255,.06))',
-    erp: 'linear-gradient(135deg, rgba(39,243,200,.26), rgba(255,255,255,.06))',
-    logiciels: 'linear-gradient(135deg, rgba(255,152,0,.3), rgba(255,255,255,.06))',
-    cloud: 'linear-gradient(135deg, rgba(76,175,80,.3), rgba(255,255,255,.06))',
-    ai: 'linear-gradient(135deg, rgba(103,58,183,.3), rgba(255,255,255,.06))',
-  }[type] || 'linear-gradient(135deg, rgba(42,166,255,.22), rgba(255,255,255,.06))')
-
-const getTypeLabel = (type) =>
-  ({ web: 'Site web', website: 'Site web', mobile: 'Application mobile', webapp: 'Plateforme web', erp: 'ERP sur mesure', logiciels: 'Logiciel', cloud: 'Cloud', ai: 'IA' }[type] || type)
-
-const getStatusLabel = (status) =>
-  ({ completed: 'Complété', ongoing: 'En cours', planned: 'Planifié' }[status] || status || 'Non précisé')
 
 export async function generateStaticParams() {
   const { projects } = await import('../../../data/projects')
@@ -62,119 +35,99 @@ export default async function ProjectDetailPage({ params }) {
   const { slug } = await params
   const p = getProjectById(slug)
   if (!p) notFound()
-  const projectImage = IMAGE_MAP[p.imageKey] || null
+
+  const projectImage = getProjectImage(p)
+  const projects = getProjects()
+  const index = projects.findIndex(({ id }) => id === p.id)
+  const nextProjects = [1, 2].map((offset) => projects[(index + offset) % projects.length])
+
+  const facts = [
+    { label: 'Client', value: p.client },
+    { label: 'Type', value: getTypeLabel(p.type) },
+    { label: 'Technologies', value: p.stack },
+    { label: 'Statut', value: getStatusLabel(p.status) },
+  ].filter(({ value }) => value)
+
+  const story = [
+    { title: 'Problème', text: p.problem },
+    { title: 'Solution', text: p.solution },
+    { title: 'Impact', text: p.impact },
+  ].filter(({ text }) => text)
 
   return (
-    <section className="project-detail-page">
-      <div className="project-banner" style={{ backgroundImage: getProjectBanner(p.type) }}>
+    <article className="project-detail">
+      <header className="container project-header">
+        <Link href="/projects" className="text-link">Toutes les réalisations</Link>
+        <h1>{p.name}</h1>
+        <p>{p.description}</p>
+      </header>
+
+      {projectImage && (
         <div className="container">
-          <div className="project-hero-shell">
-            <div className="project-hero-content">
-              <div className="project-kicker">{p.categoryLabel}</div>
-              <h1 className="project-title">{p.name}</h1>
-              <div className="project-hero-client">{p.client}</div>
-              {p.highlight && <p className="project-highlight-lead">{p.highlight}</p>}
-              <Link href="/devis" className="btn btn-primary project-hero-cta">
-                Discuter d’un projet similaire
-              </Link>
-            </div>
-            {projectImage && (
-              <div className="project-hero-preview" aria-label={`Aperçu du projet ${p.name}`}>
-                <Image
-                  src={projectImage}
-                  alt={p.imageAlt || p.name}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 460px"
-                  priority
-                />
-              </div>
-            )}
+          <div className="project-visual">
+            <Image
+              src={projectImage}
+              alt={p.imageAlt || `Interface du projet ${p.name}`}
+              fill
+              sizes="(max-width: 1296px) 100vw, 1200px"
+              priority
+            />
           </div>
         </div>
+      )}
+
+      <div className="container">
+        <dl className="project-facts">
+          {facts.map(({ label, value }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div className="container project-detail-content">
-        <div className="project-section-heading">
-          <span className="project-section-label">Overview</span>
-          <h2>Vue d’ensemble</h2>
-        </div>
-
-        {p.description && (
-          <div className="project-summary-card">
-            <span>Résumé du projet</span>
-            <p>{p.description}</p>
+      <section className="section">
+        <div className="container split">
+          <div className="split-aside">
+            <h2 className="section-title">Du besoin à la solution</h2>
+            {p.highlight && <p className="section-desc">{p.highlight}</p>}
           </div>
-        )}
-
-        <div className="project-overview-grid">
-          <div className="project-overview-card">
-            <span>Client</span>
-            <strong>{p.client}</strong>
-          </div>
-          <div className="project-overview-card">
-            <span>Type</span>
-            <strong>{getTypeLabel(p.type)}</strong>
-          </div>
-          <div className="project-overview-card">
-            <span>Stack</span>
-            <strong>{p.stack}</strong>
-          </div>
-          <div className="project-overview-card">
-            <span>Status</span>
-            <strong>{getStatusLabel(p.status)}</strong>
+          <div className="project-story">
+            {story.map(({ title, text }) => (
+              <section key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </section>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="project-section-heading">
-          <span className="project-section-label">Case study</span>
-          <h2>Du besoin à la solution</h2>
-        </div>
-
-        <div className="project-results">
-          <div className="project-case-card">
-            <h3>Problème</h3>
-            <p>{p.problem}</p>
-          </div>
-          <div className="project-case-card">
-            <h3>Solution</h3>
-            <p>{p.solution}</p>
-          </div>
-          <div className="project-case-card">
-            <h3>Impact</h3>
-            <p>{p.impact}</p>
-          </div>
-        </div>
-
-        {p.features?.length > 0 && (
-          <div className="project-features-section">
-            <div className="project-section-heading">
-              <span className="project-section-label">Features</span>
-              <h2>Fonctionnalités clés</h2>
-            </div>
-            <ul className="project-features-grid">
-              {p.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
+      {p.features?.length > 0 && (
+        <section className="section section--light">
+          <div className="container split">
+            <h2 className="section-title">Fonctionnalités clés</h2>
+            <ul className="project-features">
+              {p.features.map((feature) => <li key={feature}>{feature}</li>)}
             </ul>
           </div>
-        )}
+        </section>
+      )}
 
-        <div className="project-final-cta">
-          <h2>Vous avez un projet similaire ?</h2>
-          <p>
-            Parlons de votre besoin et voyons comment SmartDex peut construire une solution adaptée à votre activité.
-          </p>
-          <Link href="/devis" className="btn btn-primary">
-            Obtenir une estimation instantanée
-          </Link>
+      <section className="section">
+        <div className="container">
+          <h2 className="section-title">Autres réalisations</h2>
+          <div className="project-grid project-next">
+            {nextProjects.map((project) => <ProjectCard project={project} headingLevel="h3" key={project.id} />)}
+          </div>
         </div>
+      </section>
 
-        <div className="project-back-link">
-          <Link href="/projects" className="btn">
-            Retour aux projets
-          </Link>
-        </div>
-      </div>
-    </section>
+      <ClosingCta
+        title="Vous avez un projet similaire ?"
+        text="Parlons de votre besoin et voyons comment SmartDex peut construire une solution adaptée à votre activité."
+      />
+    </article>
   )
 }

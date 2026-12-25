@@ -1,7 +1,11 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import ChatbotTrigger from '../components/ChatbotTrigger'
-import { getProjects } from '../services'
+import ProjectCard from '../components/ProjectCard'
+import SectorTabs from '../components/SectorTabs'
+import HeroLogo from '../components/hero/HeroLogo'
+import ClosingCta from '../components/ui/ClosingCta'
+import PageHero from '../components/ui/PageHero'
+import { getPartners, getProjects } from '../services'
 import { createPageMetadata } from '../lib/seo'
 import './Home.css'
 
@@ -21,15 +25,7 @@ export const metadata = createPageMetadata({
   ],
 })
 
-const IMAGE_MAP = {
-  'gensales-erp': '/images/ERP-gensales.png',
-  pilote: '/images/pilote.png',
-  lmatch: '/images/lmatch.png',
-  quattro: '/images/quattro.png',
-  casamyway: '/images/casamyway.png',
-}
-
-const featuredProjectIds = ['gensales-operations-erp', 'casamyway', 'sjm-pilote-mdjs']
+const featuredProjectIds = ['casamyway', 'sjm-pilote-mdjs', 'sareine-craft', 'quattro-plus']
 
 const projectLabels = {
   'sjm-pilote-mdjs': 'Match Pilot Pro',
@@ -119,6 +115,12 @@ const industries = [
   },
 ]
 
+const assistantPrompts = [
+  'Je veux automatiser les réponses à mes clients sur WhatsApp',
+  'J’ai besoin d’un outil pour suivre mes équipes terrain',
+  'Combien coûterait un site web pour mon activité ?',
+]
+
 export default function Home() {
   const projects = getProjects()
   const featuredProjects = featuredProjectIds
@@ -127,158 +129,127 @@ export default function Home() {
 
   return (
     <div className="home-page">
-      <section className="hero">
-        <div className="container hero-shell">
-          <div className="hero-content hero-enter">
-            <h1 className="hero-title">
-              Applications métier et IA pour les entreprises au Maroc
-            </h1>
-            <p className="hero-sub muted">
-              SmartDex conçoit des plateformes SaaS, des applications métier et des assistants IA pour les entreprises au Maroc. Nous partons de vos processus pour créer des outils que vos équipes peuvent utiliser au quotidien.
-            </p>
-            <div className="hero-ctas">
-              <Link href="/contact" className="btn btn-primary">Réserver une consultation</Link>
-              <Link href="/projects" className="btn">Voir nos réalisations</Link>
-            </div>
-          </div>
-          <Link className="hero-visual" href="/projects/gensales-operations-erp" aria-label="Découvrir le projet GenSales ERP">
-            <Image src="/images/ERP-gensales.png" alt="Interface du projet GenSales ERP réalisé par SmartDex" fill priority sizes="(max-width: 900px) 100vw, 50vw" />
-          </Link>
+      <PageHero
+        title="Applications métier et IA pour les entreprises au Maroc"
+        lead="SmartDex conçoit des plateformes SaaS, des applications métier et des assistants IA pour les entreprises au Maroc. Nous partons de vos processus pour créer des outils que vos équipes peuvent utiliser au quotidien."
+        media={<HeroLogo />}
+      >
+        <div className="actions">
+          <Link href="/contact" className="btn btn-primary">Réserver une consultation</Link>
+          <Link href="/projects" className="btn">Voir nos réalisations</Link>
+        </div>
+      </PageHero>
+
+      <section className="home-clients section--light" aria-labelledby="home-clients-title">
+        <div className="container home-clients-inner">
+          <h2 id="home-clients-title">Ils nous confient leurs projets</h2>
+          <ul>
+            {getPartners().map((partner) => <li key={partner}>{partner}</li>)}
+          </ul>
         </div>
       </section>
 
-      <section className="field-projects-section" id="projets">
+      <section className="section section--light" id="projets">
         <div className="container">
-          <h2 className="section-title">Des solutions déjà utilisées sur le terrain</h2>
-          <p className="section-desc muted">
-            Avant de parler services, voici des systèmes concrets conçus pour résoudre des problèmes opérationnels réels.
-          </p>
-          <div className="field-projects-grid">
+          <div className="home-heading">
+            <div>
+              <h2 className="section-title">Des solutions déjà utilisées sur le terrain</h2>
+              <p className="section-desc">
+                Avant de parler services, voici des systèmes concrets conçus pour résoudre des problèmes opérationnels.
+              </p>
+            </div>
+            <Link href="/projects" className="btn">Voir toutes les réalisations</Link>
+          </div>
+          <div className="project-grid home-projects">
             {featuredProjects.map((project) => (
-              <Link
-                href={`/projects/${project.id}`}
-                className="field-project-card"
+              <ProjectCard
+                project={project}
+                title={projectLabels[project.id]}
+                headingLevel="h3"
                 key={project.id}
-              >
-                <div className="field-project-media">
-                  {IMAGE_MAP[project.imageKey] && (
-                    <Image
-                      src={IMAGE_MAP[project.imageKey]}
-                      alt={projectLabels[project.id] || project.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 380px"
-                    />
-                  )}
-                  <span>{project.categoryLabel}</span>
-                </div>
-                <div className="field-project-content">
-                  <h3>{projectLabels[project.id] || project.name}</h3>
-                  <p>{project.description}</p>
-                </div>
-              </Link>
+              />
             ))}
           </div>
-          <div className="section-action">
-            <Link href="/projects" className="btn btn-primary">Voir toutes les réalisations</Link>
-          </div>
         </div>
       </section>
 
-      <section className="problems-section">
-        <div className="container">
-          <h2 className="section-title">Les défis que nous résolvons</h2>
-          <p className="section-desc muted">
-            SmartDex part de vos blocages business pour créer des systèmes qui rendent l&apos;exécution plus simple, plus rapide et plus mesurable.
-          </p>
-          <div className="problems-grid">
+      <section className="section">
+        <div className="container split">
+          <div className="split-aside">
+            <h2 className="section-title">Les défis que nous résolvons</h2>
+            <p className="section-desc">
+              SmartDex part de vos blocages business pour créer des systèmes qui rendent l&apos;exécution plus simple, plus rapide et plus mesurable.
+            </p>
+          </div>
+          <div className="rows">
             {problems.map((problem) => (
-              <article
-                className="problem-card"
-                key={problem.title}
-              >
+              <article className="row" key={problem.title}>
                 <h3>{problem.title}</h3>
-                <p className="muted">{problem.text}</p>
+                <p>{problem.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="value-section" id="services">
+      <section className="section section--light" id="services">
         <div className="container">
           <h2 className="section-title">Comment SmartDex crée de la valeur</h2>
-          <p className="section-desc muted">
+          <p className="section-desc">
             Quatre piliers pour passer d&apos;une idée ou d&apos;un processus manuel à une solution digitale utilisée au quotidien.
           </p>
-          <div className="value-grid">
+          <div className="pillars">
             {valuePillars.map((pillar) => (
-              <article
-                className="value-card-home"
-                key={pillar.title}
-              >
+              <article className="pillar" key={pillar.title}>
                 <h3>{pillar.title}</h3>
-                <p className="muted">{pillar.benefit}</p>
-                <div className="use-case">
-                  <strong>Cas d&apos;usage</strong>
-                  <span>{pillar.useCase}</span>
+                <p className="pillar-benefit">{pillar.benefit}</p>
+                <div className="pillar-case">
+                  <h4>Cas d&apos;usage</h4>
+                  <p>{pillar.useCase}</p>
+                  {pillar.href && <Link className="text-link" href={pillar.href}>{pillar.linkLabel}</Link>}
                 </div>
-                {pillar.href && <Link className="value-card-link" href={pillar.href}>{pillar.linkLabel}</Link>}
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="industries-section">
+      <section className="section section--cyan">
         <div className="container">
           <h2 className="section-title">Nos secteurs d&apos;intervention</h2>
-          <div className="industries-grid">
-            {industries.map((industry) => (
-              <article
-                className="industry-card"
-                key={industry.title}
-              >
-                <h3>{industry.title}</h3>
-                <p><strong>Défi:</strong> {industry.challenge}</p>
-                <p className="muted"><strong>Solution SmartDex:</strong> {industry.solution}</p>
-              </article>
-            ))}
-          </div>
+          <SectorTabs sectors={industries} />
         </div>
       </section>
 
-      <section className="chatbot-positioning-section">
-        <div className="container chatbot-positioning-content">
+      <section className="section section--surface">
+        <div className="container split">
           <div>
             <h2 className="section-title">Découvrez comment l&apos;IA peut transformer votre activité</h2>
-            <p className="section-desc muted">
+            <p className="section-desc">
               Testez des cas concrets: qualification de leads, réponses client, estimation de projet, automatisation WhatsApp et recommandations adaptées à votre secteur.
             </p>
-            <ul className="ai-benefits">
+            <ul className="home-ai-benefits">
               <li>Réponses instantanées aux questions fréquentes</li>
               <li>Préqualification des prospects avant échange commercial</li>
               <li>Orientation vers les bons services, équipes ou workflows</li>
             </ul>
           </div>
-          <ChatbotTrigger className="btn btn-primary">Parler à l’assistant IA</ChatbotTrigger>
-        </div>
-      </section>
-      <section className="final-cta-section">
-        <div className="container">
-          <div className="final-cta">
-            <div>
-              <h2>Prêt à accélérer votre transformation digitale ?</h2>
-              <p className="muted">
-                Discutons de vos opérations, de vos objectifs et des automatisations qui peuvent créer le plus d&apos;impact rapidement.
-              </p>
-            </div>
-            <div className="final-cta-actions">
-              <Link href="/contact" className="btn btn-primary">Réserver un appel</Link>
-              <a href="tel:+212707458386" className="btn">Appeler SmartDex</a>
-            </div>
+          <div className="home-prompts">
+            <h3>Commencez par une question</h3>
+            {assistantPrompts.map((prompt) => (
+              <ChatbotTrigger className="home-prompt" message={prompt} key={prompt}>{prompt}</ChatbotTrigger>
+            ))}
+            <ChatbotTrigger className="btn btn-primary">Parler à l’assistant IA</ChatbotTrigger>
           </div>
         </div>
       </section>
+
+      <ClosingCta
+        title="Prêt à accélérer votre transformation digitale ?"
+        text="Discutons de vos opérations, de vos objectifs et des automatisations qui peuvent créer le plus d’impact rapidement."
+        primary={{ href: '/contact', label: 'Réserver un appel' }}
+        secondary={{ href: 'tel:+212707458386', label: 'Appeler SmartDex' }}
+      />
     </div>
   )
 }

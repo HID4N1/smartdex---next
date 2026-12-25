@@ -1,6 +1,13 @@
+import { Geist } from 'next/font/google'
 import './globals.css'
 import ClientLayout from '../components/ClientLayout'
 import { SITE_URL } from '../lib/seo'
+
+const geist = Geist({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-geist',
+})
 
 export const metadata = {
   title: {
@@ -59,7 +66,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0a0f',
+  themeColor: '#08111f',
 }
 
 export default function RootLayout({ children }) {
@@ -100,7 +107,7 @@ export default function RootLayout({ children }) {
   }
 
   return (
-    <html lang="fr">
+    <html lang="fr" className={geist.variable} data-scroll-behavior="smooth">
       <body>
         <script
           type="application/ld+json"

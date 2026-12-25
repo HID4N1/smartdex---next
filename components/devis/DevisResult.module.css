@@ -1,310 +1,212 @@
 .wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  
-  .headerCard,
-  .metaCard,
-  .tableCard,
-  .totalsCard,
-  .notesCard,
-  .actionsCard {
-    background: #ffffff;
-    border: 1px solid rgba(10, 42, 74, 0.08);
-    border-radius: 20px;
-    box-shadow: 0 16px 40px rgba(10, 42, 74, 0.06);
-  }
-  
-  .headerCard {
-    padding: 25px;
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: flex-start;
-  }
-  
-  .badge {
-    display: inline-block;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: rgba(0, 212, 255, 0.12);
-    color: #0a2a4a;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  
-  .title {
-    margin: 0;
-    font-size: 30px;
-    color: #0a2a4a;
-  }
-  
-  .subtitle {
-    margin: 10px 0 0;
-    color: #5f7183;
-    line-height: 1.7;
-  }
-  
-  .secondaryButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 14px;
-    padding: 14px 18px;
-    font-weight: 700;
-    cursor: pointer;
-    background: #ffffff;
-    color: #17324d;
-    border: 1px solid rgba(10, 42, 74, 0.12);
-  }
+  display: grid;
+  gap: 48px;
+}
 
-  .primaryButton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    border-radius: 14px;
-    padding: 14px 18px;
-    font-weight: 700;
-    cursor: pointer;
-    background: #0a2a4a;
-    color: #ffffff;
-  }
+.headerCard {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
 
-  .primaryButton:hover:not(:disabled) {
-    background: #103e68;
-  }
+.title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
 
-  .primaryButton:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-  
-  .metaCard,
-  .totalsCard,
-  .notesCard,
-  .actionsCard {
-    padding: 22px;
-  }
+.subtitle {
+  margin: 12px 0 0;
+  color: var(--sd-text-muted);
+}
 
-  .actionsCard {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--sd-border);
+  border-bottom: 1px solid var(--sd-border);
+}
 
-  .errorText {
-    margin: 0;
-    color: #9f1239;
-    font-weight: 600;
-  }
-  
+.metaGrid span,
+.descriptionBox span,
+.recommendationBox span,
+.totalsGrid span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--sd-text-muted);
+  font-size: 0.9375rem;
+}
+
+.metaGrid strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.descriptionBox,
+.recommendationBox {
+  margin-top: 24px;
+}
+
+.descriptionBox p,
+.recommendationBox p {
+  max-width: 72ch;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 2fr 0.8fr 0.9fr 0.9fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.tableHeader {
+  border-bottom-color: var(--sd-border-strong);
+  color: var(--sd-text-muted);
+  font-size: 0.9375rem;
+}
+
+.sectionCell,
+.descriptionCell {
+  color: var(--sd-text-muted);
+}
+
+.itemCell {
+  font-weight: 600;
+}
+
+.priceCell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.typeBadge {
+  font-weight: 500;
+}
+
+.typeIncluded {
+  color: var(--sd-accent);
+}
+
+.typeOptional {
+  color: var(--sd-text);
+}
+
+.typeRecurring {
+  color: var(--sd-danger);
+}
+
+.emptyState {
+  padding: 24px 0;
+  color: var(--sd-text-muted);
+}
+
+.totalsCard h3,
+.notesCard h3 {
+  margin-bottom: 18px;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.totalsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.totalsGrid strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.totalsGrid .grandTotal {
+  grid-column: 1 / -1;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--sd-accent);
+  color: var(--sd-bg);
+}
+
+.grandTotal span {
+  color: var(--sd-bg);
+}
+
+.grandTotal strong {
+  font-size: clamp(1.5rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.notesCard ul {
+  max-width: 72ch;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--sd-text-muted);
+}
+
+.notesCard li + li {
+  margin-top: 8px;
+}
+
+.actionsCard {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.errorText {
+  margin: 0;
+  color: var(--sd-danger);
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
   .metaGrid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .metaGrid div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  
-  .metaGrid span {
-    font-size: 13px;
-    color: #6b7c8d;
-  }
-  
-  .metaGrid strong {
-    color: #17324d;
-    font-size: 15px;
-  }
-  
-  .descriptionBox,
-  .recommendationBox {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(10, 42, 74, 0.08);
-  }
-  
-  .descriptionBox span,
-  .recommendationBox span {
-    display: block;
-    font-size: 13px;
-    color: #6b7c8d;
-    margin-bottom: 8px;
-  }
-  
-  .descriptionBox p,
-  .recommendationBox p {
-    margin: 0;
-    color: #4f6172;
-    line-height: 1.8;
-    white-space: pre-wrap;
-  }
-  
-  .tableCard {
-    padding: 22px;
-    overflow-x: auto;
-  }
-  
-  .tableHeader,
-  .tableRow {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr 2.2fr 0.9fr 0.9fr 0.9fr;
-    gap: 16px;
-    min-width: 1100px;
-    align-items: start;
-  }
-  
+
   .tableHeader {
-    padding: 14px 16px;
-    background: #f6f9fc;
-    border-radius: 14px;
-    color: #0a2a4a;
-    font-weight: 700;
-    margin-bottom: 12px;
+    display: none;
   }
-  
+
   .tableRow {
-    padding: 14px 16px;
-    border-bottom: 1px solid rgba(10, 42, 74, 0.08);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+    padding: 20px 0;
   }
-  
-  .tableRow:last-child {
-    border-bottom: none;
-  }
-  
-  .sectionCell {
-    font-weight: 700;
-    color: #0a2a4a;
-  }
-  
-  .itemCell {
-    font-weight: 600;
-    color: #17324d;
-  }
-  
+
+  .sectionCell,
+  .itemCell,
   .descriptionCell {
-    color: #607080;
-    line-height: 1.6;
+    grid-column: 1 / -1;
   }
-  
-  .priceCell {
-    font-weight: 700;
-    color: #0a2a4a;
-    white-space: nowrap;
+
+  .tableRow > :nth-child(4) {
+    grid-column: 1 / -1;
   }
-  
-  .typeBadge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 7px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
+
+  .priceCell::before {
+    content: attr(data-label) ' ';
+    color: var(--sd-text-muted);
+    font-weight: 400;
   }
-  
-  .typeIncluded {
-    background: rgba(16, 185, 129, 0.12);
-    color: #047857;
-  }
-  
-  .typeOptional {
-    background: rgba(245, 158, 11, 0.14);
-    color: #b45309;
-  }
-  
-  .typeRecurring {
-    background: rgba(59, 130, 246, 0.12);
-    color: #1d4ed8;
-  }
-  
-  .emptyState {
-    padding: 20px 0 0;
-    color: #607080;
-  }
-  
-  .totalsCard h3,
-  .notesCard h3 {
-    margin: 0 0 18px;
-    color: #0a2a4a;
-    font-size: 18px;
-  }
-  
-  .totalsGrid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-  }
-  
-  .totalsGrid div {
-    display: flex;
+}
+
+@media (max-width: 640px) {
+  .headerCard {
     flex-direction: column;
-    gap: 8px;
-    padding: 18px;
-    border-radius: 16px;
-    background: #f8fbfd;
-    border: 1px solid rgba(10, 42, 74, 0.06);
   }
-  
-  .totalsGrid span {
-    font-size: 13px;
-    color: #607080;
+
+  .metaGrid,
+  .totalsGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
-  
-  .totalsGrid strong {
-    color: #0a2a4a;
-    font-size: 16px;
-  }
-  
-  .grandTotal {
-    background: linear-gradient(135deg, #0a2a4a 0%, #103e68 100%) !important;
-  }
-  
-  .grandTotal span,
-  .grandTotal strong {
-    color: #ffffff !important;
-  }
-  
-  .notesCard ul {
-    margin: 0;
-    padding-left: 18px;
-    color: #516171;
-    line-height: 1.8;
-  }
-  
-  @media (max-width: 980px) {
-    .metaGrid,
-    .totalsGrid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  
-    .headerCard {
-      flex-direction: column;
-    }
-  }
-  
-  @media (max-width: 640px) {
-    .metaGrid,
-    .totalsGrid {
-      grid-template-columns: 1fr;
-    }
-  
-    .headerCard,
-    .metaCard,
-    .tableCard,
-    .totalsCard,
-    .notesCard {
-      padding: 18px;
-    }
-  
-    .title {
-      font-size: 18px;
-    }
-  }
+}

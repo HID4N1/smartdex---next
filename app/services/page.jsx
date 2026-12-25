@@ -10,5 +10,5 @@ export const metadata = createPageMetadata({
 })
 
 export default function ServicesPage() {
-  return <Services compact={false} />
+  return <Services />
 }

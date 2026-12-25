@@ -231,21 +231,14 @@ export default function CookieConsent() {
             aria-describedby="cookie-consent-description"
           >
             <div className="cookie-consent__content">
-              <div className="cookie-consent__icon" aria-hidden="true">
-                <span>🍪</span>
-              </div>
 
               <div className="cookie-consent__copy">
                 <h2 id="cookie-consent-title">Votre confidentialité compte</h2>
                 <p id="cookie-consent-description">
                   Nous utilisons uniquement les cookies nécessaires au fonctionnement du site.
                   Les cookies d&apos;analyse sont optionnels et nous aident à améliorer SmartDex.
+                  Vous pouvez modifier votre choix à tout moment.
                 </p>
-
-                <div className="cookie-consent__trust" aria-label="Garanties cookies">
-                  <span>Aucun cookie publicitaire</span>
-                  <span>Vous pouvez modifier votre choix à tout moment</span>
-                </div>
 
                 <Link className="cookie-consent__link" href="/politique-de-cookies">
                   En savoir plus
@@ -288,9 +281,6 @@ export default function CookieConsent() {
                 aria-describedby="cookie-modal-description"
               >
                 <div className="cookie-modal__header">
-                  <div className="cookie-consent__icon" aria-hidden="true">
-                    <span>🍪</span>
-                  </div>
                   <div>
                     <h2 id="cookie-modal-title">Personnaliser les cookies</h2>
                     <p id="cookie-modal-description">

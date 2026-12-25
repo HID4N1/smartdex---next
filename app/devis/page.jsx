@@ -1,4 +1,5 @@
 import DevisForm from '../../components/devis/DevisForm'
+import Faq from '../../components/ui/Faq'
 import { createPageMetadata } from '../../lib/seo'
 import './devis.css'
 
@@ -48,7 +49,7 @@ export default function DevisPage() {
   }
 
   return (
-    <main className="devis-page">
+    <div className="devis-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -58,8 +59,8 @@ export default function DevisPage() {
 
       <DevisForm />
 
-      <section className="devis-support" aria-label="Informations pour demander un devis">
-        <div className="devis-support-container">
+      <div className="devis-support section--light">
+        <div className="container">
           <div className="devis-support-intro">
             <p>
               SmartDex évalue les projets web, mobile, SaaS, ERP/CRM et IA pour les entreprises marocaines qui veulent structurer leur présence digitale, automatiser leurs opérations ou créer un outil métier sur mesure. Votre demande nous aide à comprendre le contexte business avant de proposer une approche réaliste.
@@ -67,7 +68,7 @@ export default function DevisPage() {
           </div>
 
           <section className="devis-support-section">
-            <h2>Quels projets pouvons-nous étudier ?</h2>
+            <h2>Quels projets pouvons-nous étudier ?</h2>
             <div className="devis-project-types">
               <article>
                 <h3>Site web</h3>
@@ -97,7 +98,7 @@ export default function DevisPage() {
           </section>
 
           <section className="devis-support-section">
-            <h2>Comment se déroule votre demande ?</h2>
+            <h2>Comment se déroule votre demande ?</h2>
             <ol className="devis-steps">
               <li>
                 <h3>Décrivez le besoin métier</h3>
@@ -123,17 +124,10 @@ export default function DevisPage() {
 
           <section className="devis-support-section">
             <h2>Questions fréquentes</h2>
-            <div className="devis-faq-list">
-              {devisFaqs.map((faq) => (
-                <article key={faq.question}>
-                  <h3>{faq.question}</h3>
-                  <p>{faq.answer}</p>
-                </article>
-              ))}
-            </div>
+            <Faq items={devisFaqs} />
           </section>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
   )
 }

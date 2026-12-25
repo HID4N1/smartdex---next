@@ -1,0 +1,61 @@
+.hero-logo {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 42vw, 600px);
+}
+
+.hero-logo[data-status='moving'] {
+  cursor: grab;
+  /* Vertical swipes still scroll the page; horizontal ones turn the logo */
+  touch-action: pan-y;
+}
+
+.hero-logo[data-status='moving']:active {
+  cursor: grabbing;
+}
+
+/* Extends past the stage so nothing is cut off; keep in sync with BLEED in logoScene.js */
+.hero-logo canvas {
+  position: absolute;
+  top: -20%;
+  left: -35%;
+  width: 170%;
+  height: 140%;
+  pointer-events: none;
+}
+
+.hero-logo[data-status='fallback'] canvas {
+  display: none;
+}
+
+.hero-logo-flat {
+  position: absolute;
+  inset: 10% 0;
+  width: 100%;
+  height: 80%;
+  color: var(--sd-accent);
+}
+
+.hero-logo-toggle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--sd-text-light);
+  transition: color var(--sd-transition);
+}
+
+.hero-logo-toggle:hover {
+  color: var(--sd-text);
+}
+
+@media (max-width: 900px) {
+  .hero-logo {
+    height: clamp(320px, 88vw, 460px);
+  }
+}

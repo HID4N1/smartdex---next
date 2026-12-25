@@ -36,7 +36,7 @@ The route tree follows `app/`. Server components are used unless a file declares
 
 There is no global state library. Client components use React state and effects.
 
-- Theme preference is stored as `theme` in local storage and applied through `data-theme` on the root element.
+- Section colours are fixed in the design; there is no theme switch and no theme preference is stored.
 - The chatbot stores only `smartdex_chat_session_id` in local storage, validates it as a UUID, and keeps messages/quote results in component memory.
 - Analytics consent is stored in the `smartdex_cookie_consent` cookie with a version and approximately 183-day maximum age.
 - Quote access tokens and form payloads are kept in component/request state; they are not intentionally persisted by this code.

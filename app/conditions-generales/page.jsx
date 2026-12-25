@@ -18,10 +18,9 @@ export const metadata = createPageMetadata({
 
 export default function ConditionsGeneralesPage() {
   return (
-    <main className="privacy-page">
+    <div className="privacy-page">
       <section className="privacy-hero">
         <div className="container privacy-hero-inner">
-          <p className="privacy-eyebrow">Information légale</p>
           <h1>Conditions générales d'utilisation</h1>
           <p>
             Les présentes conditions générales d'utilisation encadrent l'accès et
@@ -36,7 +35,7 @@ export default function ConditionsGeneralesPage() {
         </div>
       </section>
 
-      <section className="privacy-content">
+      <section className="privacy-content section--light">
         <div className="container privacy-layout">
           <aside className="privacy-summary" aria-label="Résumé des conditions générales">
             <h2>En bref</h2>
@@ -387,6 +386,6 @@ export default function ConditionsGeneralesPage() {
           </article>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

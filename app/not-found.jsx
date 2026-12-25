@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import PageHero from '../components/ui/PageHero'
 import { createNoIndexMetadata } from '../lib/seo'
 
 export const metadata = createNoIndexMetadata({
@@ -9,12 +10,15 @@ export const metadata = createNoIndexMetadata({
 
 export default function NotFound() {
   return (
-    <main className="container" style={{ padding: '120px 0' }}>
-      <h1>Page introuvable</h1>
-      <p className="muted">La page demandée n’existe pas ou a été déplacée.</p>
-      <Link className="btn btn-primary" href="/">
-        Retour à l’accueil
-      </Link>
-    </main>
+    <PageHero
+      title="Page introuvable"
+      lead="La page demandée n’existe pas ou a été déplacée. Vous pouvez repartir de l’accueil, parcourir nos services ou nous écrire."
+    >
+      <div className="actions">
+        <Link className="btn btn-primary" href="/">Retour à l’accueil</Link>
+        <Link className="btn" href="/services">Voir nos services</Link>
+        <Link className="btn" href="/contact">Nous contacter</Link>
+      </div>
+    </PageHero>
   )
 }

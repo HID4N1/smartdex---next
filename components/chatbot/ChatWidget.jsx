@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BrandMark from "../ui/BrandMark";
 import styles from "./ChatWidget.module.css";
 import { downloadDevisPdf, generateDevisFromChat } from "../../services/devis";
 import { sendChatMessage } from "../../services/chatbot";
 
 const DEFAULT_ASSISTANT_MESSAGE =
-  "Bonjour 👋 Je suis l’assistant SmartDex. Je peux vous aider à choisir une solution digitale, répondre à vos questions, ou vous guider vers un devis.";
+  "Bonjour, je suis l’assistant SmartDex. Je peux vous aider à choisir une solution digitale, répondre à vos questions, ou vous guider vers un devis.";
 
 function normalizeMessage(message) {
   if (!message?.content?.trim()) return null;
@@ -110,6 +111,7 @@ export default function ChatWidget() {
   const [devisPdfError, setDevisPdfError] = useState("");
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
+  const launcherRef = useRef(null);
   const isGeneratingDevisRef = useRef(false);
   const isDownloadingDevisPdfRef = useRef(false);
 
@@ -146,8 +148,17 @@ export default function ChatWidget() {
   }, [messages, isLoading]);
 
   useEffect(() => {
-    const openChatbot = () => {
+    const openChatbot = (event) => {
       setIsOpen(true);
+      if (event.detail?.message) {
+        setInput(event.detail.message);
+        window.setTimeout(() => {
+          const textarea = textareaRef.current;
+          if (!textarea) return;
+          textarea.style.height = "auto";
+          textarea.style.height = `${Math.min(textarea.scrollHeight + 2, 140)}px`;
+        }, 80);
+      }
       window.setTimeout(() => textareaRef.current?.focus(), 80);
     };
 
@@ -158,12 +169,17 @@ export default function ChatWidget() {
     };
   }, []);
 
+  const closeChat = () => {
+    setIsOpen(false);
+    window.setTimeout(() => launcherRef.current?.focus(), 0);
+  };
+
   const autoResizeTextarea = () => {
     const textarea = textareaRef.current;
     if (!textarea) return;
 
     textarea.style.height = "auto";
-    textarea.style.height = `${Math.min(textarea.scrollHeight, 140)}px`;
+    textarea.style.height = `${Math.min(textarea.scrollHeight + 2, 140)}px`;
   };
 
   const handleInputChange = (e) => {
@@ -358,22 +374,33 @@ export default function ChatWidget() {
     <>
       {!isOpen && (
         <button
+          type="button"
+          ref={launcherRef}
           className={styles.floatingButton}
-          onClick={() => setIsOpen(true)}
-          aria-label="Ouvrir le chatbot SmartDex"
+          onClick={() => {
+            setIsOpen(true);
+            window.setTimeout(() => textareaRef.current?.focus(), 80);
+          }}
         >
-          <span className={styles.floatingButtonIcon}>💬</span>
-          <span className={styles.floatingButtonText}>SmartDex AI</span>
+          <BrandMark className={styles.launcherMark} />
+          <span className={styles.launcherLabel}>Assistant IA</span>
         </button>
       )}
 
       {isOpen && (
-        <div className={styles.chatWidget}>
+        <div
+          className={styles.chatWidget}
+          role="dialog"
+          aria-labelledby="chat-title"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") closeChat();
+          }}
+        >
           <div className={styles.chatHeader}>
             <div>
-              <h3 className={styles.chatTitle}>SmartDex Assistant</h3>
+              <h2 id="chat-title" className={styles.chatTitle}>Assistant SmartDex</h2>
               <p className={styles.chatSubtitle}>
-                Solutions web, SaaS, automation, IA
+                Décrivez votre projet, obtenez une estimation
               </p>
             </div>
 
@@ -382,24 +409,20 @@ export default function ChatWidget() {
                 type="button"
                 onClick={resetConversation}
                 className={styles.headerButton}
-                aria-label="Réinitialiser la conversation"
-                title="Réinitialiser"
               >
-                ↺
+                Recommencer
               </button>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={closeChat}
                 className={styles.headerButton}
-                aria-label="Fermer le chatbot"
-                title="Fermer"
               >
-                ✕
+                Fermer
               </button>
             </div>
           </div>
 
-          <div className={styles.messagesContainer}>
+          <div className={styles.messagesContainer} role="log" aria-live="polite">
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -428,7 +451,8 @@ export default function ChatWidget() {
                 <div
                   className={`${styles.messageBubble} ${styles.assistantBubble}`}
                 >
-                  <div className={styles.typingIndicator}>
+                  <span className="visually-hidden">L’assistant rédige une réponse</span>
+                  <div className={styles.typingIndicator} aria-hidden="true">
                     <span />
                     <span />
                     <span />
@@ -613,7 +637,8 @@ export default function ChatWidget() {
               value={input}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
-              placeholder="Décrivez votre besoin..."
+              placeholder="Décrivez votre besoin"
+              aria-label="Votre message"
               className={styles.textarea}
               rows={1}
               maxLength={2000}
@@ -647,7 +672,7 @@ export default function ChatWidget() {
               className={styles.quickAction}
               onClick={() => setInput("Je veux automatiser mon activité")}
             >
-              Automation
+              Automatisation
             </button>
             <button
               type="button"

@@ -16,10 +16,9 @@ export const metadata = createPageMetadata({
 
 export default function PolitiqueDeCookiesPage() {
   return (
-    <main className="privacy-page">
+    <div className="privacy-page">
       <section className="privacy-hero">
         <div className="container privacy-hero-inner">
-          <p className="privacy-eyebrow">Information cookies</p>
           <h1>Politique de cookies</h1>
           <p>
             Cette politique explique comment SMARTDEX SARL AU utilise les
@@ -33,7 +32,7 @@ export default function PolitiqueDeCookiesPage() {
         </div>
       </section>
 
-      <section className="privacy-content">
+      <section className="privacy-content section--light">
         <div className="container privacy-layout">
           <aside className="privacy-summary" aria-label="Résumé de la politique cookies">
             <h2>En bref</h2>
@@ -277,6 +276,6 @@ export default function PolitiqueDeCookiesPage() {
           </article>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import ChatbotTrigger from '../../components/ChatbotTrigger'
+import ClosingCta from '../../components/ui/ClosingCta'
+import Faq from '../../components/ui/Faq'
+import PageHero from '../../components/ui/PageHero'
 import { createPageMetadata } from '../../lib/seo'
 import '../seo-pages.css'
 
@@ -151,49 +154,28 @@ export default function AiChatbotMoroccoPage() {
       />
 
 
-      <header className="seo-hero seo-hero-split" data-reveal>
-        <div className="seo-hero-bg" />
-        <div className="container seo-hero-grid">
-          <div className="seo-hero-copy">
-            <div className="section-badge-wrapper">
-              <span className="section-badge">IA &amp; WhatsApp Business</span>
-            </div>
-            <h1 className="seo-main-title">Chatbot IA et automatisation WhatsApp au Maroc</h1>
-            <p className="seo-subtitle muted">
-              Transformez les conversations client en leads qualifiés, rendez-vous et ventes. SmartDex crée des chatbots IA pour entreprises marocaines avec automatisation WhatsApp, réponses 24/7 et suivi des performances.
-            </p>
-            <div className="seo-hero-ctas">
-              <ChatbotTrigger className="btn">Voir une démo</ChatbotTrigger>
-            </div>
-            <Link href="/contact" className="seo-secondary-cta">
-              Ou contactez-nous pour discuter de votre projet →
-            </Link>
-            <div className="seo-trust-row" aria-label="Indicateurs de confiance">
-              <span><strong>+7</strong> projets réalisés</span>
-              <span><strong>PME</strong> marocaines accompagnées</span>
-              <span><strong>24/7</strong> réponses automatisées</span>
-            </div>
+      <PageHero
+        title="Chatbot IA et automatisation WhatsApp au Maroc"
+        lead="Transformez les conversations client en leads qualifiés, rendez-vous et ventes. SmartDex crée des chatbots IA pour entreprises marocaines avec automatisation WhatsApp, réponses 24/7 et suivi des performances."
+        media={(
+          <div className="chat-preview" role="img" aria-label="Exemple de conversation avec l’assistant SmartDex">
+            <p className="is-bot">Bonjour, comment puis-je vous aider aujourd’hui ?</p>
+            <p className="is-user">Je veux automatiser WhatsApp pour mes leads.</p>
+            <p className="is-bot">Très bien. Je peux qualifier le besoin, collecter le budget et envoyer le prospect vers votre CRM.</p>
           </div>
-
-          <div className="seo-hero-panel" aria-label="Aperçu chatbot">
-            <div className="seo-chat-preview">
-              <div className="seo-chat-top">Assistant SmartDex</div>
-              <p className="seo-chat-bubble bot">Bonjour, comment puis-je vous aider aujourd’hui ?</p>
-              <p className="seo-chat-bubble user">Je veux automatiser WhatsApp pour mes leads.</p>
-              <p className="seo-chat-bubble bot">Très bien. Je peux qualifier le besoin, collecter le budget et envoyer le prospect vers votre CRM.</p>
-              <div className="seo-chat-metrics">
-                <span><strong>24/7</strong> disponibilité</span>
-                <span><strong>FR / AR / Darija</strong> multilingue</span>
-              </div>
-            </div>
-          </div>
+        )}
+      >
+        <div className="actions">
+          <ChatbotTrigger className="btn btn-primary">Voir une démo</ChatbotTrigger>
+          <Link href="/devis" className="btn">Obtenir une estimation instantanée</Link>
         </div>
-      </header>
+        <Link href="/contact" className="text-link seo-secondary-cta">Contactez-nous pour discuter de votre projet</Link>
+      </PageHero>
 
-      <div className="seo-content" data-reveal>
+      <div className="seo-content">
         <div className="container">
-          <section className="seo-intro seo-section-narrow">
-            <h2>Pourquoi les entreprises marocaines adoptent les chatbots IA ?</h2>
+          <section className="seo-intro">
+            <h2>Pourquoi les entreprises marocaines adoptent les chatbots IA ?</h2>
             <p>
               Les clients attendent une réponse rapide, surtout sur WhatsApp. Pourtant, beaucoup de PME marocaines perdent des prospects à cause d’un temps de réponse lent, d’une surcharge de l’équipe support ou d’un manque de suivi après les horaires de bureau.
             </p>
@@ -217,27 +199,14 @@ export default function AiChatbotMoroccoPage() {
             </div>
           </section>
 
-          <section className="seo-cta-strip">
-            <div>
-              <h2>Vous perdez des leads hors horaires ouvrables ?</h2>
-              <p>Recevez une estimation courte, claire et adaptée à votre activité au Maroc.</p>
-            </div>
-            <div>
-              <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
-              <Link href="/contact" className="seo-secondary-cta">
-                Ou contactez-nous pour discuter de votre projet →
-              </Link>
-            </div>
-          </section>
-
-          <section className="seo-features">
+          <section className="seo-features seo-band section--light">
             <h2>Fonctionnalités d’un chatbot entreprise Maroc</h2>
             <div className="seo-feature-grid">
               {features.map(feature => (
                 <article className="seo-feature-card" key={feature.title}>
                   <h3>{feature.title}</h3>
                   <p><strong>Bénéfice :</strong> {feature.benefit}</p>
-                  <p><strong>Cas réel :</strong> {feature.useCase}</p>
+                  <p><strong>Exemple :</strong> {feature.useCase}</p>
                 </article>
               ))}
             </div>
@@ -248,15 +217,15 @@ export default function AiChatbotMoroccoPage() {
             <div className="seo-use-case-grid">
               {useCases.map(useCase => (
                 <article className="seo-use-case-card" key={useCase.sector}>
-                  <span>{useCase.sector}</span>
                   <h3>{useCase.title}</h3>
+                  <span>{useCase.sector}</span>
                   <p>{useCase.text}</p>
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="seo-cta-strip seo-cta-strip-soft">
+          <section className="seo-cta-strip section--cyan">
             <div>
               <h2>Testez le parcours conversationnel</h2>
               <p>Ouvrez une démo et voyez comment un chatbot WhatsApp Maroc peut qualifier une demande.</p>
@@ -264,8 +233,8 @@ export default function AiChatbotMoroccoPage() {
             <ChatbotTrigger className="btn btn-primary">Voir une démo</ChatbotTrigger>
           </section>
 
-          <section className="seo-pricing">
-            <h2>Prix chatbot Maroc : offres structurées</h2>
+          <section className="seo-pricing seo-band section--light">
+            <h2>Prix chatbot Maroc : offres structurées</h2>
             <p className="seo-section-lead muted">
               Les fourchettes ci-dessous donnent un repère réaliste. Le prix final dépend des langues, du nombre de scénarios, des intégrations et du niveau d’automatisation service client Maroc attendu.
             </p>
@@ -278,25 +247,17 @@ export default function AiChatbotMoroccoPage() {
                   <ul className="seo-list muted">
                     {plan.items.map(item => <li key={item}>{item}</li>)}
                   </ul>
-                  <Link href="/devis" className="btn btn-primary">Demander ce niveau</Link>
+                  <Link href="/devis" className="btn">Demander ce niveau</Link>
                 </article>
               ))}
             </div>
           </section>
 
           <section className="seo-results">
-            <div>
-              <span className="section-badge">Impact opérationnel</span>
-              <h2>Des bénéfices concrets après déploiement</h2>
-              <p>
+            <h2>Des bénéfices concrets après déploiement</h2>
+            <p>
                 Pour une PME marocaine recevant des demandes via site web et WhatsApp, un chatbot IA bien configuré peut absorber les questions répétitives, capturer les leads hors horaires et transmettre les demandes prioritaires à l’équipe commerciale.
               </p>
-            </div>
-            <div className="seo-results-grid">
-              <div><strong>Leads</strong><span>qualification des demandes</span></div>
-              <div><strong>Réactivité</strong><span>réduction du temps de réponse</span></div>
-              <div><strong>24/7</strong><span>disponibilité client</span></div>
-            </div>
           </section>
 
           <section className="seo-internal-links">
@@ -313,30 +274,17 @@ export default function AiChatbotMoroccoPage() {
             </div>
           </section>
 
-          <section className="seo-faq">
+          <section className="seo-faq seo-band section--light">
             <h2>Questions fréquentes sur les chatbots IA au Maroc</h2>
-            {faqs.map(faq => (
-              <details key={faq.question}>
-                <summary>{faq.question}</summary>
-                <div className="faq-answer">
-                  <p>{faq.answer}</p>
-                </div>
-              </details>
-            ))}
-          </section>
-
-          <section className="seo-cta-banner">
-            <h2>Prêt à automatiser vos leads et votre support ?</h2>
-            <p>Décrivez votre besoin en quelques étapes. Nous vous donnons une estimation claire, sans jargon et adaptée au marché marocain.</p>
-            <div className="seo-hero-ctas">
-              <Link href="/devis" className="btn btn-primary">Obtenir une estimation instantanée</Link>
-            </div>
-            <Link href="/contact" className="seo-secondary-cta">
-              Ou contactez-nous pour discuter de votre projet →
-            </Link>
+            <Faq items={faqs} />
           </section>
         </div>
       </div>
+
+      <ClosingCta
+        title="Prêt à automatiser vos leads et votre support ?"
+        text="Décrivez votre besoin en quelques étapes. Nous vous donnons une estimation claire, sans jargon et adaptée au marché marocain."
+      />
     </article>
   )
 }

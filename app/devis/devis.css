@@ -1,97 +1,63 @@
-.devis-page {
-  background: #edf3f9;
-}
-
 .devis-support {
-  padding: 0 20px 64px;
-  background: linear-gradient(180deg, #edf3f9 0%, #f7fafc 100%);
+  padding: var(--section-padding) 0;
 }
 
-.devis-support-container {
-  max-width: 1160px;
-  margin: 0 auto;
-  display: grid;
-  gap: 22px;
-}
-
-.devis-support-intro,
-.devis-support-section {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(10, 42, 74, 0.08);
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 18px 50px rgba(10, 42, 74, 0.06);
-}
-
-.devis-support p {
+.devis-support-intro p {
+  max-width: 68ch;
   margin: 0;
-  color: #5a6b7d;
-  font-size: 15px;
-  line-height: 1.66;
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  letter-spacing: -0.01em;
+  line-height: 1.5;
 }
 
-.devis-support-section h2 {
-  margin: 0 0 16px;
-  color: #0a2239;
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
-  line-height: 1.2;
-  font-weight: 800;
-}
-
-.devis-project-types,
-.devis-faq-list {
+.devis-support-section {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 28px clamp(40px, 6vw, 96px);
+  margin-top: clamp(56px, 7vw, 96px);
 }
 
-.devis-project-types article,
-.devis-faq-list article,
-.devis-steps li {
-  border: 1px solid rgba(10, 42, 74, 0.08);
-  border-radius: 16px;
-  padding: 16px;
-  background: linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+.devis-support-section > h2 {
+  max-width: 18ch;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  letter-spacing: -0.03em;
+}
+
+.devis-support-section p {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--sd-text-muted);
 }
 
 .devis-support-section h3 {
-  margin: 0 0 8px;
-  color: #17324d;
-  font-size: 16px;
-  line-height: 1.35;
-  font-weight: 800;
+  margin-bottom: 8px;
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+}
+
+.devis-project-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px clamp(24px, 3.5vw, 56px);
 }
 
 .devis-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 32px;
   margin: 0;
   padding: 0;
-  list-style-position: inside;
-}
-
-.devis-steps li::marker {
-  color: #0f4f8a;
-  font-weight: 800;
+  list-style: none;
 }
 
 @media (max-width: 900px) {
-  .devis-project-types,
-  .devis-faq-list,
-  .devis-steps {
-    grid-template-columns: 1fr;
+  .devis-support-section {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 768px) {
-  .devis-support {
-    padding: 0 16px 48px;
-  }
-
-  .devis-support-intro,
-  .devis-support-section {
-    padding: 22px;
-    border-radius: 20px;
+@media (max-width: 560px) {
+  .devis-project-types {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 }
